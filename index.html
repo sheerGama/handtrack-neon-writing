@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Handtrack Neon Writing</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <video id="video" playsinline></video>
+      <canvas id="skeletonCanvas"></canvas>
+      <canvas id="drawCanvas"></canvas>
+
+      <div class="panel">
+        <div class="row">
+          <label for="lineWidth">Line width</label>
+          <div class="control">
+            <input id="lineWidth" type="range" min="2" max="40" value="12" />
+            <span id="lineWidthVal" class="val">12</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="toggle">
+            <input id="showSkeleton" type="checkbox" checked />
+            <span>Show skeleton</span>
+          </label>
+        </div>
+
+        <div class="hint">Thumb closed + index up = draw. Thumb open (L) = pause. Open palm = erase.</div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
